@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { getDirector } from "../services/tmdbAPI";
-import { Crew } from "../types/Movie.types";
+import { CrewCredit } from "../types/Movie.types";
 
 const useDirector = (directorId: string) => {
   const {
     data: directorData,
     isFetching: isFetchingDirector,
     error: directorError,
-  } = useQuery< Crew | undefined>(["director", directorId], () =>
+  } = useQuery<CrewCredit | undefined>(["director", directorId], () =>
     getDirector(Number(directorId))
   );
 
